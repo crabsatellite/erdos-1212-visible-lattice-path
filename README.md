@@ -15,6 +15,24 @@ every alpha in (4/3,5/3).
 - [Dated preprint](https://doi.org/10.5281/zenodo.22448686)
 - [Versioned formalization and compiled artifacts](https://github.com/crabsatellite/erdos-1212-visible-lattice-path/releases/tag/v1.0.1)
 
+## Reading the count in Lemma 3.1
+
+The parameter h in (7) is a positive integer coprime to P. For a divisor a
+of P, successive multiples of ha are ha places apart. The interval has at
+most one incomplete block. The proof uses this estimate for a prime q and
+for the product of two distinct primes from the indicated interval.
+
+[Both bounds](kernel/Erdos1212Kernel/AlgebraicCorridorAhBonferroni.lean#L305-L317)
+require positive h. The [moment argument](kernel/Erdos1212Kernel/AlgebraicCorridorMediumMomentBounds.lean#L51-L123)
+supplies positivity in both uses. Equation (3) states the minimum interval
+length with a suitable absolute constant. The theorem and Lean sources are
+unchanged.
+
+The public discussion by [Duncan](https://www.erdosproblems.com/forum/thread/1212#post-7913)
+provided a drift obstruction and finite paths. [rafalwrona](https://www.erdosproblems.com/forum/thread/1212#post-8553)
+gave a mixed-modulus determinant argument. The proof here joins crossings
+across scales after excluding exceptional directions.
+
 ## Statements and proof entry
 
 The literal graph definitions are in [Target.lean](kernel/Erdos1212Kernel/Target.lean).
@@ -34,7 +52,7 @@ The final endpoints depend only on `propext`, `Classical.choice`, and `Quot.soun
 There are no additional mathematical axioms in their printed dependencies.
 [Recorded kernel output](certificate/kernel-audit.txt) and the
 [artifact manifest](certificate/manifest.json) identify this release's evidence.
-This is machine verification, not a claim of journal peer review.
+The recorded audit covers the Lean statements at the pinned proof release.
 
 ## Independent reproduction and community review
 
@@ -64,9 +82,9 @@ the pinned proof and original problem.
 
 The commands below reproduce the fixed proof snapshot
 `400001f0847afe36a26c588d34445210dbdc116e`. In a fresh checkout, select it
-before verifying the byte inventory or building. The later external-review
-notes in this main-branch README are outside the original release's recorded
-README bytes; the release manifest and historical receipts remain unchanged.
+before verifying the byte inventory or building. The paper and README on this branch include later edits. The current file inventory
+records the new paper separately from the historical proof receipt. The original
+release remains available at the pinned commit.
 
 Install the exact Lean version in `kernel/lean-toolchain` and preserve the
 dependency revisions in `kernel/lake-manifest.json`.
@@ -89,9 +107,7 @@ archive hash against the release manifest before extraction.
 `python scripts/verify_publication.py` checks file identity and the source
 inventory only; it does not run Lean or independently prove the theorem.
 
-Release v1.0.1 is the algebraic-corridor proof. Earlier repository history
-predates this proof and contains superseded private staging material; it is
-not part of this release's mathematical evidence.
+Release v1.0.1 is the algebraic-corridor proof. The paper and code share the same mathematical endpoint.
 
 ## License
 

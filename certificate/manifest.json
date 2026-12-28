@@ -1,9 +1,7 @@
 {
   "schema_version": 1,
-  "release_tag": "v1.0.1",
-  "source_git_head": "b60f41596aade10753f827bb086df691dfe0881d",
-  "paper_sha256": "563e77af445378e2be2575d8df2a01a89370172b70953790a82d1c933f0c9f33",
-  "pdf_sha256": "2a31595c68ddde0f444c902568ec63ac9611d456838392af396827b79accae41",
+  "paper_sha256": "c750f4c534731b6c76a56f669357985947798e3e0e320ace1b5b70045e4288e4",
+  "pdf_sha256": "08d5c299f7d3987fda56171c563bbe9c2d5e6295c93f01db86721b6ee7f30635",
   "kernel_contract": {
     "allowed_axioms": [
       "propext",
@@ -38,8 +36,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 3420,
-      "sha256": "7fa0352a1f5fbcad5b1398d3b90c8cfb624d0020192b157e6efdc03171410715"
+      "bytes": 6277,
+      "sha256": "16c6667a8ec9fb3f1634eab53588029b2dfa0c95f62d63fdafba63778325950e"
     },
     {
       "path": "certificate/kernel-audit.txt",
@@ -3608,18 +3606,18 @@
     },
     {
       "path": "paper/Li_Infinite_Paths_Composite_Restricted_Visible_Lattice_2026.pdf",
-      "bytes": 283837,
-      "sha256": "2a31595c68ddde0f444c902568ec63ac9611d456838392af396827b79accae41"
+      "bytes": 354504,
+      "sha256": "08d5c299f7d3987fda56171c563bbe9c2d5e6295c93f01db86721b6ee7f30635"
     },
     {
       "path": "paper/erdos1212_algebraic_corridors.bib",
-      "bytes": 2019,
-      "sha256": "cbacf6455dc600086bac65cee844f238fb43b4a5acfa55f0900720ad69f6c72f"
+      "bytes": 2545,
+      "sha256": "fa23968ac99095f78ec08a6dd3b2cf967061da774e75cdfe7c978ad378575299"
     },
     {
       "path": "paper/erdos1212_algebraic_corridors.tex",
-      "bytes": 26367,
-      "sha256": "563e77af445378e2be2575d8df2a01a89370172b70953790a82d1c933f0c9f33"
+      "bytes": 29116,
+      "sha256": "c750f4c534731b6c76a56f669357985947798e3e0e320ace1b5b70045e4288e4"
     },
     {
       "path": "scripts/verify_publication.py",
@@ -21476,5 +21474,9 @@
       }
     ],
     "dependency_caches_included": false
-  }
+  },
+  "proof_release_tag": "v1.0.1",
+  "proof_source_git_head": "b60f41596aade10753f827bb086df691dfe0881d",
+  "paper_version": "1.0.4",
+  "verification_scope": "The receipt, output digest and compiled archive describe the unchanged proof at v1.0.1. Only the file inventory, manuscript and documentation belong to the December paper edition."
 }

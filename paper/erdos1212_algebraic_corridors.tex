@@ -2,6 +2,7 @@
 \usepackage[a4paper,margin=27mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -22,7 +23,7 @@
 \hypersetup{pdftitle={Infinite paths in the composite-restricted visible lattice},pdfauthor={Alex Chengyu Li}}
 \title{Infinite paths in the composite-restricted visible lattice}
 \author{Alex Chengyu Li\\\small Independent Researcher}
-\date{6 September 2026}
+\date{28 December 2026}
 
 \begin{document}
 \maketitle
@@ -64,6 +65,16 @@ the unrestricted visible lattice and its asymptotic density \cite{Vardi1999}.
 Random-coset versions of coprime percolation have also been studied
 \cite{LeFournLiuMartineau2025}. Here every path is constructed in the
 deterministic graph~\eqref{eq:safe-set}.
+
+Earlier observations in the public discussion address parts of this problem.
+Duncan proves that a qualifying infinite path cannot remain at bounded
+distance from the diagonal and gives qualifying paths of every finite
+length \cite{Duncan2026}. A mixed-modulus determinant observation posted by
+\texttt{rafalwrona} uses row-wise divisibility and a determinant-size bound
+to force low-degree algebraic structure \cite{Rafalwrona2026}.
+The interpolation step below shares this local arithmetic mechanism.
+Neither observation supplies the compatible crossings at arbitrarily
+large scales required for an infinite path.
 
 \begin{theorem}\label{thm:directions}
 For Lebesgue-almost every $\alpha\in(4/3,5/3)$ there is a ray
@@ -138,12 +149,13 @@ We use the standard estimates
 and $p_k=O(k\log(k+1))$. These follow from the prime number theorem,
 Mertens' theorem and partial summation; see \cite{RosserSchoenfeld1962}.
 We use Vaughan's uniform Jacobsthal bound \cite[p.~329]{Vaughan1977}:
-for any set $Q$ of $k$ primes, every interval of
+there is an absolute constant $C$ such that for any set $Q$ of $k$ primes,
+every interval containing at least
 \begin{equation}\label{eq:jacobsthal}
-                         O((k+1)^2\log^4(k+2))
+                         C(k+1)^2\log^4(k+2)
 \end{equation}
 consecutive integers contains an integer coprime to $\prod_{q\in Q}q$.
-The constant is absolute and the primes in $Q$ are arbitrary.
+The primes in $Q$ can be chosen arbitrarily.
 
 Throughout the proof $N$ is sufficiently large, and we write
 \begin{equation}\label{eq:parameters}
@@ -169,7 +181,7 @@ composite integers whose prime factors all exceed $z$.
 Put $P=\prod_{p\leq z}p$, $V=\prod_{p\leq z}(1-1/p)$, and
 $\mathcal Q=\{q\text{ prime}:z<q\leq2z\}$, with
 $S=\sum_{q\in\mathcal Q}q^{-1}$.
-For an integer $h$ coprime to $P$, let
+For a positive integer $h$ coprime to $P$, let
 \[
                   A_h=\#\{t\in J:h\mid t,\ \gcd(t,P)=1\}.
 \]
@@ -181,7 +193,10 @@ $m$ and $m+1$ bound $A_h$ below and above by
  \sum_{\substack{a\mid P\\\omega(a)\leq m+1}}\mu(a)
                        \#\{t\in J:ha\mid t\},
 \]
-respectively. Each count is $T/(ha)+O(1)$, with absolute error at most one.
+respectively. Since $a$ divides $P$, we have $\gcd(h,a)=1$.
+In a block of $ha$ consecutive integers exactly one is a multiple of $ha$.
+Partitioning $J$ into complete blocks and a final shorter block gives
+$T/(ha)+O(1)$ for each count, with absolute error at most one.
 The gap between the corresponding truncated main coefficients and $V$
 is at most the elementary symmetric sum of order $m+1$ in the numbers
 $1/p$, $p\leq z$. By~\eqref{eq:prime-estimates}, their sum is at most
@@ -191,16 +206,17 @@ $2L$ eventually. Thus the coefficient error is at most
                               \leq\ell^{-200}.
 \end{equation}
 The number of divisors retained at either order is at most
-$E_N=(m+2)z^{m+1}$. We have obtained, uniformly in $h$ coprime to $P$,
+$E_N=(m+2)z^{m+1}$. We have obtained, uniformly for positive $h$ coprime to $P$,
 \begin{equation}\label{eq:ah-count}
  \frac{T}{h}(V-\varepsilon_N)-E_N
  \leq A_h\leq
  \frac{T}{h}(V+\varepsilon_N)+E_N.
 \end{equation}
 
-Apply the first two inclusion-exclusion terms to divisibility by primes
-in $\mathcal Q$. The number of integers counted by at least one of these
-events is at least
+For each $q\in\mathcal Q$, consider the integers in $J$ divisible by $q$
+and coprime to $P$. Both $q$ and the product of two distinct such primes
+are positive and coprime to $P$. The first two terms of inclusion-exclusion
+give the following lower bound for the size of the union:
 \[
              \sum_{q\in\mathcal Q}A_q
                 -\sum_{\substack{q,q'\in\mathcal Q\\q<q'}}A_{qq'}.
@@ -218,7 +234,7 @@ By~\eqref{eq:prime-estimates}, the main coefficient in
 \eqref{eq:rough-union} is asymptotic to
 $e^{-\gamma}\log2/(\log z)^2$.
 Both errors are $o(T/(\log z)^2)$ uniformly for $T\geq N^{9/10}$.
-This proves~\eqref{eq:rough-count}. Finally, every counted integer exceeds
+This proves~\eqref{eq:rough-count}. Finally, every counted integer is at least
 $N/2>2z$ and has a divisor $q\in\mathcal Q$, so is composite.
 \end{proof}
 
@@ -302,6 +318,14 @@ The displayed offset bounds follow from the horizontal span and band height.
 The height of an integer polynomial is the largest absolute value of its
 coefficients. The following elementary interpolation step keeps track of
 height as well as degree.
+
+The earlier mixed-modulus argument forces all suitable minors to vanish,
+placing its entire point set on a low-degree curve \cite{Rafalwrona2026}.
+Here we first interpolate short offsets with an explicit coefficient-height
+bound, then force a single evaluation to vanish by distinct-prime
+divisibility. This distinction lets the polynomial depend on the crossing;
+the subsequent simultaneous direction estimate and scale assembly provide
+the global steps.
 
 \begin{lemma}\label{lem:interpolation}
 Let $d\geq1$, $r=\binom{d+2}{2}-1$, and $R\geq1$.
@@ -525,15 +549,38 @@ in \emph{Proof Engine 2.0}~\cite{LiProofEngineTwo2026}.
 See also \emph{Proof Engine Infrastructure} (1.0)~\cite{LiProofEngine2026}
 for the complementary proof-development framework.
 The implementation uses replaceable AI-agent and execution-harness components;
-the present work used OpenAI Codex as its AI-agent component. The author
+the author used OpenAI Codex for research, proof review, editing and translation. The author
 is responsible for the definitions, statements, proofs, citations, code,
-and exposition.
+and exposition. An overview of the Proof Engine research programme and related
+results is available at \href{https://crabresearch.com/research/mathematics?lang=en}{Crab Research}.
 
 \section*{Formalization}
 The accompanying Lean 4 source is available at\\
 \url{https://github.com/crabsatellite/erdos-1212-visible-lattice-path}.
 
+\medskip
+\noindent
+\textbf{Prior mechanism and attribution.}
+The mixed-modulus determinant observation posted by \texttt{rafalwrona}
+on 23 August 2026 and the drift and finite-path observations posted by
+Duncan on 21 July 2026 are prior contributions to this problem
+\cite{Rafalwrona2026,Duncan2026}. Their scope consists of local arithmetic
+constraints and finite paths. The interpolation argument here shares the
+earlier determinant mechanism. The rough composite bands, safe supporting columns, simultaneous
+exceptional-direction estimate and connections across scales are additional
+steps in the proof given here. 
+
+
 \begin{thebibliography}{9}
+\small
+\bibitem{Rafalwrona2026}
+\texttt{rafalwrona}, An elementary mixed-modulus determinant observation,
+Erd\H{o}s Problem 1212 discussion, 23 August 2026.
+\href{https://www.erdosproblems.com/forum/thread/1212#post-8553}{Public discussion, post 8553}.
+\bibitem{Duncan2026}
+E.~Duncan, Drift obstruction and finite-path observations,
+Erd\H{o}s Problem 1212 discussion, 21 July 2026.
+\href{https://www.erdosproblems.com/forum/thread/1212#post-7913}{Public discussion, post 7913}.
 \bibitem{Erdos1980}
 P.~Erd\H{o}s, A survey of problems in combinatorial number theory,
 \emph{Annals of Discrete Mathematics} \textbf{6} (1980), 89--115.
